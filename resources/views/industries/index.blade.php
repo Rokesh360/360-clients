@@ -2,11 +2,11 @@
 @section('title','Industries')
 @section('content')
 <div class="card">
-    <div class="card-header d-flex justify-content-between align-items-center">
+    <div class="card-header page-card-header d-flex justify-content-between align-items-center">
         <h5 class="mb-0 page-title">Industries</h5>
-        <div class="d-flex gap-2">
+        <div class="page-card-actions d-flex gap-2">
             <a href="{{ route('industries.template') }}" class="btn btn-outline-secondary">Download Template</a>
-            <form method="POST" action="{{ route('industries.import') }}" enctype="multipart/form-data" class="d-flex gap-2">
+            <form method="POST" action="{{ route('industries.import') }}" enctype="multipart/form-data" class="import-form d-flex gap-2">
                 @csrf
                 <input type="file" name="file" accept=".csv,.txt,text/csv" class="form-control form-control-sm" required>
                 <button type="submit" class="btn btn-sm btn-primary text-nowrap">Bulk Import</button>

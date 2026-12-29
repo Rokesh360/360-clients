@@ -2,11 +2,11 @@
 @section('title','Clients')
 @section('content')
 <div class="card">
-  <div class="card-header d-flex justify-content-between align-items-center">
+  <div class="card-header page-card-header d-flex justify-content-between align-items-center">
     <h5 class="mb-0 page-title">Clients</h5>
-    <div class="d-flex gap-2">
+    <div class="page-card-actions d-flex gap-2">
       <a href="{{ route('clients.template') }}" class="btn btn-outline-secondary">Download Template</a>
-      <form method="POST" action="{{ route('clients.import') }}" enctype="multipart/form-data" class="d-flex gap-2">
+      <form method="POST" action="{{ route('clients.import') }}" enctype="multipart/form-data" class="import-form d-flex gap-2">
         @csrf
         <input type="file" name="file" accept=".csv,.txt,text/csv" class="form-control form-control-sm" required>
         <button type="submit" class="btn btn-sm btn-primary text-nowrap">Bulk Import</button>
@@ -23,7 +23,7 @@
       <div class="col-md-3"><select id="categoryFilter" name="category_id" class="form-select" data-placeholder="All Categories">
           <option value="">All categories</option>@foreach($categories as $category)<option value="{{ $category->id }}" @selected(request('category_id')==$category->id)>{{ $category->name }}</option>@endforeach
         </select></div>
-      <div class="col-md-6 d-flex gap-2"><button class="btn btn-primary">Apply Filters</button><a href="{{ route('clients.index') }}" class="btn btn-light">Reset</a><a class="btn btn-outline-secondary ms-auto" href="{{ route('clients.export',['industry_id'=>request('industry_id'),'category_id'=>request('category_id')]) }}">Export CSV</a></div>
+      <div class="col-md-6 filter-actions d-flex gap-2"><button class="btn btn-primary">Apply Filters</button><a href="{{ route('clients.index') }}" class="btn btn-light">Reset</a><a class="btn btn-outline-secondary ms-auto" href="{{ route('clients.export',['industry_id'=>request('industry_id'),'category_id'=>request('category_id')]) }}">Export CSV</a></div>
     </form>
     <div class="data-table-wrapper">
       <table id="clientsTable" class="table table-hover align-middle">
